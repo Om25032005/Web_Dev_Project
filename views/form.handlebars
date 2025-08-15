@@ -1,0 +1,76 @@
+<div class="form-container position-relative shadow">
+  <form action="{{#if isEditMode}}/expenses/edit/{{record.id}}?_method=PUT{{else}}/expenses/new{{/if}}" method="post"
+    class="needs-validation" novalidate>
+    <input type="hidden" name="_csrf" value="{{csrfToken}}">
+    <div class="row mb-4">
+      <div class="col-2 ml-2">
+        <small class="text-danger pl-2">*Required</small>
+      </div>
+      <div class="col-8">
+        <h4 class="text-center font-weight-bold">Enter Your Expense</h4>
+      </div>
+    </div>
+    <!-- Display error message -->
+    {{> message}}
+    <div class="form-group row ml-1 mr-4 justify-content-end">
+      <label for="name" class="col-2 col-form-label ">Name*</label>
+      <input type="text" name="name" id="name" class="col-10 form-control" value="{{record.name}}" maxlength="8"
+        required>
+      <div class="valid-feedback col-10 p-0">
+        Correct format!
+      </div>
+      <div class="invalid-feedback col-10 p-0">
+        Name is required and must be 8 characters or less!
+      </div>
+    </div>
+    <div class="form-group row ml-1 mr-4 justify-content-end">
+      <label for="date" class="col-2 col-form-label">Date*</label>
+      <input type="date" name="date" id="date" class="col-10 form-control" value="{{getInputDate record.date}}"
+        min="2000-01-01" max="2030-01-01" required>
+      <div class="valid-feedback col-10 p-0">
+        Correct format!
+      </div>
+      <div class="invalid-feedback col-10 p-0">
+        Date is missing or not within the valid range!
+      </div>
+    </div>
+    <div class="form-group row ml-1 mr-4 justify-content-end">
+      <label for="category" class="col-2 col-form-label">Category*</label>
+      <select name="category" id="category" class="col-10 custom-select text-secondary" required>
+        <option value="" selected>Select Category</option>
+        <option value="Housing" {{isSelected record.category "Housing"}}>Housing</option>
+        <option value="Transportation" {{isSelected record.category "Transportation"}}>Transportation</option>
+        <option value="Entertainment" {{isSelected record.category "Entertainment"}}>Entertainment</option>
+        <option value="Food & Dining" {{isSelected record.category "Food & Dining"}}>Food & Dining</option>
+        <option value="Other" {{isSelected record.category "Other"}}>Other</option>
+      </select>
+      <div class="valid-feedback col-10 p-0">
+        Correct format!
+      </div>
+      <div class="invalid-feedback col-10 p-0">
+        You must select a category!
+      </div>
+    </div>
+    <div class="form-group row ml-1 mr-4 justify-content-end">
+      <label for="amount" class="col-2 col-form-label">Amount*</label>
+      <input type="number" name="amount" id="amount" class="col-10 form-control" value="{{record.amount}}" min="1"
+        max="99999" required>
+      <div class="valid-feedback col-10 p-0">
+        Correct format!
+      </div>
+      <div class="invalid-feedback col-10 p-0">
+        Amount is required and must be less than 100,000!
+      </div>
+    </div>
+    <div class="row ml-1 mr-4">
+      <div class="col-2"></div>
+      <div class="col-10 p-0 mt-1">
+        {{#if record}}
+        <input type="submit" value="Submit" class="btn btn-info btn-block">
+        {{else}}
+        <input type="submit" value="Add Expense" class="btn btn-info btn-block">
+        {{/if}}
+      </div>
+    </div>
+  </form>
+</div>
